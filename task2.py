@@ -1,4 +1,5 @@
 from PIL import Image
+import os 
 
 KEY = 50
 
@@ -37,6 +38,12 @@ def decrypt_image(input_path, output_path):
     img.save(output_path)
     print("Image Decrypted Successfully!")
 
+
 # Main execution
-encrypt_image("input.jpg", "encrypted.png")
-decrypt_image("encrypted.png", "decrypted.png")
+base_dir = os.path.dirname(os.path.abspath(__file__))
+
+encrypt_image(os.path.join(base_dir, "input.jpg"), 
+              os.path.join(base_dir, "encrypted.png"))
+
+decrypt_image(os.path.join(base_dir, "encrypted.png"), 
+              os.path.join(base_dir, "decrypted.png"))
